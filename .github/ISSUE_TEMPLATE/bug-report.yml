@@ -1,0 +1,78 @@
+name: Bug report / Informe de error
+description: Tell us about a problem with the website / Cuéntanos un problema de la web
+title: "[Bug / Error]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve the guide. You can write in English or Spanish.
+        Gracias por ayudarnos a mejorar la guía. Puedes escribir en español o inglés.
+
+  - type: input
+    id: page_or_feature
+    attributes:
+      label: Page or feature / Página o función
+      description: Where did the problem happen? / ¿Dónde ocurrió el problema?
+      placeholder: Map, hikes, weather, kids’ mazes… / Mapa, rutas, tiempo, laberintos…
+    validations:
+      required: true
+
+  - type: textarea
+    id: browser_device
+    attributes:
+      label: Browser, device and screen size / Navegador, dispositivo y tamaño de pantalla
+      description: Include the browser version when you know it. / Incluye la versión del navegador si la sabes.
+      placeholder: iPhone 15, Safari, 390×844 / Portátil, Chrome, 1440×900
+    validations:
+      required: true
+
+  - type: dropdown
+    id: selected_language
+    attributes:
+      label: Selected language / Idioma seleccionado
+      options:
+        - Español / Spanish
+        - English / Inglés
+        - Ambos / Both
+        - No estoy seguro / Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: What happened? / ¿Qué ocurrió?
+      description: Describe the problem in your own words. / Describe el problema con tus palabras.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: Steps to reproduce / Pasos para reproducirlo
+      description: What should someone do to see the same problem? / ¿Qué hay que hacer para ver el mismo problema?
+      placeholder: "1. Open… / Abre…\n2. Tap… / Pulsa…\n3. See… / Observa…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_result
+    attributes:
+      label: Expected result / Resultado esperado
+      description: What did you expect instead? / ¿Qué esperabas que pasara?
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots_context
+    attributes:
+      label: Screenshots or additional context / Capturas o contexto adicional
+      description: Optional. Remove personal details before attaching anything. / Opcional. Elimina datos personales antes de adjuntar nada.
+
+  - type: checkboxes
+    id: sensitive_information
+    attributes:
+      label: Privacy check / Revisión de privacidad
+      options:
+        - label: I have not included passwords, tokens, my precise private location or other sensitive personal information. / No he incluido contraseñas, tokens, mi ubicación privada exacta ni otros datos personales sensibles.
+          required: true

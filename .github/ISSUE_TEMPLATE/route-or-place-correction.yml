@@ -1,0 +1,96 @@
+name: Route or place correction / Corrección de ruta o lugar
+description: Suggest an evidence-based update to outdoor or place information / Propón una actualización con una fuente actual
+title: "[Route/place correction / Corrección]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This guide is not a live safety service. Conditions and access can change after an update is published.
+        Esta guía no es un servicio de seguridad en tiempo real. Las condiciones y los accesos pueden cambiar después de publicar una actualización.
+
+  - type: dropdown
+    id: content_type
+    attributes:
+      label: Type of content / Tipo de contenido
+      options:
+        - Hike / Ruta de senderismo
+        - Morning run / Carrera matinal
+        - Family activity / Actividad familiar
+        - Food or restaurant / Comida o restaurante
+        - Supermarket / Supermercado
+        - Map point / Punto del mapa
+        - Source or attribution / Fuente o atribución
+    validations:
+      required: true
+
+  - type: input
+    id: route_or_place_name
+    attributes:
+      label: Route or place name / Nombre de la ruta o lugar
+      placeholder: Artiga de Lin, a restaurant, a map point… / Artiga de Lin, un restaurante, un punto del mapa…
+    validations:
+      required: true
+
+  - type: input
+    id: affected_page
+    attributes:
+      label: Affected page or URL / Página o URL afectada
+      placeholder: https://verneda.javilorbada.com/hikes
+    validations:
+      required: true
+
+  - type: textarea
+    id: outdated_or_incorrect
+    attributes:
+      label: What appears outdated or incorrect? / ¿Qué parece desactualizado o incorrecto?
+      description: Explain the current guide text and what has changed. / Explica qué dice ahora la guía y qué ha cambiado.
+    validations:
+      required: true
+
+  - type: input
+    id: supporting_source
+    attributes:
+      label: Current supporting source URL / URL de la fuente actual
+      description: Prefer an official park, council, operator or tourism source. / Mejor una fuente oficial del parque, ayuntamiento, operador o turismo.
+      placeholder: https://example.org/current-information
+    validations:
+      required: true
+
+  - type: input
+    id: date_checked
+    attributes:
+      label: Date checked / Fecha de consulta
+      description: When did you confirm the source? / ¿Cuándo comprobaste la fuente?
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+
+  - type: dropdown
+    id: correction_category
+    attributes:
+      label: Correction category / Categoría de la corrección
+      options:
+        - Access or parking / Acceso o aparcamiento
+        - Timing or opening hours / Tiempos u horarios
+        - Distance or elevation / Distancia o desnivel
+        - Family suitability / Adecuación para familias
+        - Booking, lift or taxi / Reserva, telesilla o taxi
+        - Other / Otra
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested_wording
+    attributes:
+      label: Suggested wording / Texto sugerido
+      description: Optional. Keep it short, cautious and easy to translate. / Opcional. Que sea breve, prudente y fácil de traducir.
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation / Confirmación
+      options:
+        - label: I checked a current supporting source. / He comprobado una fuente actual.
+          required: true
+        - label: I have not included precise private locations or other sensitive personal information. / No he incluido ubicaciones privadas exactas ni otros datos personales sensibles.
+          required: true
